@@ -3,22 +3,19 @@
 const reponse2 = await fetch("rf.json");
 const membres = await reponse2.json();
 
-// afficher les anniversaires des 7 prochains jours
-// Déterminer les dates limites à selectionner ( Mois-jour)
+// afficher les anniversaires des 10 prochains jours
+const joursAnniversaires = new Set();
+const ordreAnniversaires = new Map();
+const dateObj = new Date();
 
-var anniversairesMin = Number;
-var anniversairesMax = Number;
-let dateObj = new Date();
-let month = String;
-let day = String;
-
-  month = String(dateObj.getMonth() + 1).padStart(2, '0');
-  day = String(dateObj.getDate()).padStart(2, '0');
-  anniversairesMin=month+day;
-  dateObj.setDate(dateObj.getDate() + 10);
-  month = String(dateObj.getMonth() + 1).padStart(2, '0');
-  day = String(dateObj.getDate()).padStart(2, '0');
-  anniversairesMax=month+day;
+for (let i = 0; i <= 10; i++) {
+  const month = String(dateObj.getMonth() + 1).padStart(2, '0');
+  const day = String(dateObj.getDate()).padStart(2, '0');
+  const moisJour = month + day;
+  joursAnniversaires.add(moisJour);
+  ordreAnniversaires.set(moisJour, i);
+  dateObj.setDate(dateObj.getDate() + 1);
+}
 
 // selectionner les personnes et les ranges dans un tableau 
 let anniversaires = [];
@@ -31,7 +28,7 @@ for (let i=0; i< membres.length; i++){
 naissancemmjj=membres[i].DateNaissance.substr(3,2)+membres[i].DateNaissance.substr(0,2);
 if(membres[i].DateDeces=="")
   {
-    if(naissancemmjj>=anniversairesMin && naissancemmjj<=anniversairesMax) 
+    if(joursAnniversaires.has(naissancemmjj))
     {
       anniversaires[j]=naissancemmjj+" "+membres[i].Id;
       j++;
@@ -40,7 +37,11 @@ if(membres[i].DateDeces=="")
 }
 // trier les membres selectionnés avec anniversaires
   
-anniversaires.sort();
+anniversaires.sort((a, b) => {
+  const ordreA = ordreAnniversaires.get(a.substring(0, 4));
+  const ordreB = ordreAnniversaires.get(b.substring(0, 4));
+  return ordreA - ordreB || a.localeCompare(b);
+});
 
 
 
