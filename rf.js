@@ -294,6 +294,15 @@ function TreeEnfants(id){
             }
           }
         }
+        const perePresent = membre[0].NomPere != "" &&
+          GetByName(membre[0].NomPere, membre[0].PrenomPere).length > 0;
+        const merePresente = membre[0].NomMere != "" &&
+          GetByName(membre[0].NomMere, membre[0].PrenomMere).length > 0;
+        const aDesEnfants = membres.some(e =>
+          membre[0].Sexe == "M"
+            ? e.NomPere == membre[0].NomMembre && e.PrenomPere == membre[0].PrenomMembre
+            : e.NomMere == membre[0].NomMembre && e.PrenomMere == membre[0].PrenomMembre
+        );
         // On rattache la balise membre a la section Famille
         sectionFamille.appendChild(membreElement);
       
@@ -303,6 +312,18 @@ function TreeEnfants(id){
         containerElement.appendChild(prenomnomElement);
         containerElement.appendChild(ddnElement);
         containerElement.appendChild(ageElement);
+        if (perePresent && merePresente) {
+          const boutonParents = document.createElement("button");
+          boutonParents.addEventListener("click", function(){TreeParents(id)});
+          boutonParents.innerText = "Parents";
+          containerElement.appendChild(boutonParents);
+        }
+        if (aDesEnfants) {
+          const boutonEnfants = document.createElement("button");
+          boutonEnfants.addEventListener("click", function(){TreeEnfants(id)});
+          boutonEnfants.innerText = "Conjoint-Enfants";
+          containerElement.appendChild(boutonEnfants);
+        }
            
      }
 function TreeParents(id){ 
