@@ -314,13 +314,19 @@ function TreeEnfants(id){
         containerElement.appendChild(ageElement);
         if (perePresent && merePresente) {
           const boutonParents = document.createElement("button");
-          boutonParents.addEventListener("click", function(){TreeParents(id)});
+          boutonParents.addEventListener("click", function(){
+            TreeParents(id);
+            document.querySelector(".Tree").scrollIntoView({ behavior:"smooth", block:"start" });
+          });
           boutonParents.innerText = "Parents";
           containerElement.appendChild(boutonParents);
         }
         if (aDesEnfants) {
           const boutonEnfants = document.createElement("button");
-          boutonEnfants.addEventListener("click", function(){TreeEnfants(id)});
+          boutonEnfants.addEventListener("click", function(){
+            TreeEnfants(id);
+            document.querySelector(".Tree").scrollIntoView({ behavior:"smooth", block:"start" });
+          });
           boutonEnfants.innerText = "Conjoint-Enfants";
           containerElement.appendChild(boutonEnfants);
         }
